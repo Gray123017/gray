@@ -9,12 +9,12 @@
     /* Base */
 
     :root {
-      --orange: #ff712e;
-      --orange-dark: #a43b0c;
-      --orange-light: #fff2e9;
-      --ink: #282019;
-      --muted: #685e56;
-      --line: #ded7d0;
+      --blue: #2452bb;
+      --deep-blue: #153e94;
+      --pale-pink: #ffe4ef;
+      --ink: #172440;
+      --muted: #535e74;
+      --line: #c9d2e3;
       --white: #ffffff;
     }
 
@@ -54,22 +54,23 @@
     }
 
     button:hover {
-      background: var(--orange-light);
+      background: var(--pale-pink);
     }
 
     button.primary {
-      border-color: var(--orange);
-      background: var(--orange);
+      border-color: var(--blue);
+      background: var(--blue);
+      color: var(--white);
     }
 
     button.primary:hover {
-      background: #ff884f;
+      background: #183e96;
     }
 
     .text-button {
       padding: 5px 0;
       border: 0;
-      color: var(--orange-dark);
+      color: var(--deep-blue);
       background: transparent;
     }
 
@@ -79,7 +80,7 @@
     }
 
     :focus-visible {
-      outline: 3px solid var(--orange-dark);
+      outline: 3px solid var(--deep-blue);
       outline-offset: 4px;
     }
 
@@ -134,7 +135,8 @@
       height: 36px;
       place-items: center;
       border-radius: 9px;
-      background: var(--orange);
+      background: var(--blue);
+      color: var(--white);
       font: 700 15px monospace;
     }
 
@@ -153,7 +155,8 @@
       align-items: flex-end;
       overflow: hidden;
       padding: clamp(30px, 5vw, 76px);
-      background: var(--orange);
+      background: linear-gradient(135deg, #153e94 8%, #a51e41 60%, #ab2868 100%);
+      color: var(--white);
     }
 
     .brand-panel::before {
@@ -260,7 +263,7 @@
 
     .message {
       margin: 0;
-      color: var(--orange-dark);
+      color: var(--deep-blue);
       font-size: 14px;
     }
 
@@ -278,8 +281,8 @@
 
     .dashboard-heading {
       padding: clamp(24px, 4vw, 48px);
-      border-left: 6px solid var(--orange);
-      background: var(--orange-light);
+      border-left: 6px solid #c12445;
+      background: var(--pale-pink);
     }
 
     .dashboard-heading p {
@@ -296,8 +299,9 @@
     }
 
     .dashboard-nav [aria-pressed="true"] {
-      border-color: var(--orange);
-      background: var(--orange);
+      border-color: var(--blue);
+      background: var(--blue);
+      color: var(--white);
     }
 
     .panel {
@@ -341,7 +345,7 @@
     }
 
     .record-list a {
-      color: var(--orange-dark);
+      color: var(--deep-blue);
       font-weight: 600;
     }
 
