@@ -6,99 +6,199 @@
   <title>Gray Records</title>
 
   <style>
+    /* Base */
+
     :root {
-      --orange: #ff681f;
-      --deep-orange: #a83a08;
-      --ink: #261e19;
-      --muted: #655d57;
-      --line: #ded8d3;
+      --orange: #ff712e;
+      --orange-dark: #a43b0c;
+      --orange-light: #fff2e9;
+      --ink: #282019;
+      --muted: #685e56;
+      --line: #ded7d0;
+      --white: #ffffff;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     body {
       margin: 0;
+      background: var(--white);
       color: var(--ink);
-      background: white;
       font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     button,
-    input {
+    input,
+    select {
       font: inherit;
     }
 
-    button {
+    button,
+    select {
       cursor: pointer;
     }
 
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 100svh;
+    button {
+      padding: 11px 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 650;
     }
 
-    /* Orange brand panel */
+    button:hover {
+      background: var(--orange-light);
+    }
 
-    .brand {
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      padding: clamp(28px, 5vw, 76px);
+    button.primary {
+      border-color: var(--orange);
       background: var(--orange);
     }
 
-    .brand-name {
-      margin: 0;
+    button.primary:hover {
+      background: #ff884f;
+    }
+
+    .text-button {
+      padding: 5px 0;
+      border: 0;
+      color: var(--orange-dark);
+      background: transparent;
+    }
+
+    .text-button:hover {
+      background: transparent;
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--orange-dark);
+      outline-offset: 4px;
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(2.6rem, 5vw, 5rem);
+      line-height: 1;
+      letter-spacing: -0.065em;
+      overflow-wrap: anywhere;
+    }
+
+    h2 {
+      margin-bottom: 16px;
+      font-size: 1.5rem;
+      letter-spacing: -0.04em;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    /* Page header */
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding: 12px clamp(22px, 5vw, 72px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
       font-weight: 750;
       letter-spacing: -0.04em;
     }
 
-    .brand-title {
-      margin: 100px 0 0;
-      font-size: clamp(64px, 8.5vw, 150px);
-      font-weight: 750;
-      line-height: 0.88;
-      letter-spacing: -0.085em;
+    .monogram {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--orange);
+      font: 700 15px monospace;
     }
 
-    .rings {
+    /* Welcome, login, and account creation */
+
+    .entry {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100svh - 68px);
+    }
+
+    .brand-panel {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      padding: clamp(30px, 5vw, 76px);
+      background: var(--orange);
+    }
+
+    .brand-panel::before {
       position: absolute;
       z-index: -1;
-      top: 5%;
+      top: -12%;
       right: -42%;
-      width: 110%;
+      width: 125%;
       aspect-ratio: 1;
       border-radius: 50%;
       background: repeating-radial-gradient(
         circle,
-        transparent 0 17px,
-        rgb(255 255 255 / 42%) 18px 19px,
-        transparent 20px 30px
+        transparent 0 22px,
+        rgb(255 255 255 / 48%) 23px 24px,
+        transparent 25px 35px
       );
+      content: "";
     }
 
-    /* White content panel */
+    .brand-title {
+      font-size: clamp(4rem, 8.5vw, 9rem);
+      font-weight: 760;
+      line-height: 0.88;
+      letter-spacing: -0.085em;
+    }
 
-    .workspace {
+    .entry-content {
       display: grid;
       align-items: center;
-      padding: clamp(28px, 7vw, 110px);
+      padding: clamp(28px, 6vw, 84px);
     }
 
-    .page {
+    .entry-page {
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       margin-inline: auto;
-      animation: enter 300ms ease-out;
     }
 
-    @keyframes enter {
+    .entry-page,
+    .dashboard,
+    .panel {
+      animation: arrive 280ms ease-out;
+    }
+
+    @keyframes arrive {
       from {
         opacity: 0;
         transform: translateY(12px);
@@ -110,58 +210,21 @@
       }
     }
 
-    h1 {
-      margin: 0 0 20px;
-      font-size: clamp(40px, 5vw, 76px);
-      line-height: 1;
-      letter-spacing: -0.065em;
-      overflow-wrap: anywhere;
-    }
-
-    p {
-      color: var(--muted);
-    }
-
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 30px;
-    }
-
-    button {
-      padding: 12px 22px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      background: white;
-      color: var(--ink);
-      font-weight: 650;
-    }
-
-    .primary {
-      border-color: var(--orange);
-      background: var(--orange);
-    }
-
-    .primary:hover {
-      background: #ff803f;
-    }
-
-    .text-button {
-      padding: 8px 0;
-      border: 0;
-      background: transparent;
-      color: var(--deep-orange);
+      margin-top: 26px;
     }
 
     .back {
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     form {
       display: grid;
       gap: 18px;
-      margin: 26px 0 10px;
+      margin: 24px 0 12px;
     }
 
     label {
@@ -171,13 +234,14 @@
       font-weight: 650;
     }
 
-    input {
+    input,
+    select {
       width: 100%;
-      padding: 11px 0;
-      border: 0;
-      border-bottom: 1px solid #968c84;
-      border-radius: 0;
-      background: transparent;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--white);
       color: var(--ink);
       font-size: 16px;
       font-weight: 400;
@@ -190,9 +254,13 @@
       gap: 12px;
     }
 
+    .password-row button {
+      min-height: 44px;
+    }
+
     .message {
       margin: 0;
-      color: var(--deep-orange);
+      color: var(--orange-dark);
       font-size: 14px;
     }
 
@@ -200,235 +268,569 @@
       display: none;
     }
 
-    :focus-visible {
-      outline: 3px solid var(--deep-orange);
-      outline-offset: 4px;
+    /* Gray ROR dashboard */
+
+    .dashboard {
+      max-width: 1200px;
+      margin-inline: auto;
+      padding: clamp(26px, 5vw, 72px);
+    }
+
+    .dashboard-heading {
+      padding: clamp(24px, 4vw, 48px);
+      border-left: 6px solid var(--orange);
+      background: var(--orange-light);
+    }
+
+    .dashboard-heading p {
+      margin: 0;
+    }
+
+    .dashboard-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dashboard-nav [aria-pressed="true"] {
+      border-color: var(--orange);
+      background: var(--orange);
+    }
+
+    .panel {
+      padding-block: 6px;
+    }
+
+    .system-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 12px;
+    }
+
+    .system-form label {
+      flex: 1 1 240px;
+    }
+
+    .file-picker {
+      max-width: 480px;
+    }
+
+    .record-list {
+      margin: 22px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .record-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+
+    .record-list select {
+      width: auto;
+    }
+
+    .record-list a {
+      color: var(--orange-dark);
+      font-weight: 600;
+    }
+
+    .note {
+      margin-top: 28px;
+      font-size: 14px;
     }
 
     @media (max-width: 720px) {
-      .layout {
+      .entry {
         grid-template-columns: 1fr;
         grid-template-rows: auto 1fr;
       }
 
-      .brand {
-        min-height: 165px;
+      .brand-panel {
+        min-height: 145px;
       }
 
       .brand-title {
-        margin-top: 32px;
-        font-size: clamp(44px, 10vw, 64px);
+        font-size: 3.5rem;
       }
 
       .brand-title br {
         display: none;
       }
 
-      .rings {
-        top: -75%;
-        right: -15%;
-        width: 70%;
+      .entry-content {
+        align-items: start;
+        padding-block: 32px;
       }
 
-      .workspace {
-        align-items: start;
-        padding-block: 40px;
+      .brand-panel::before {
+        top: -100%;
+        right: -18%;
+        width: 75%;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .page {
-        animation: none;
+      *,
+      *::before {
+        animation: none !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <main class="layout">
-    <aside class="brand" aria-label="Gray Records">
-      <p class="brand-name" style="color: inherit">GR /</p>
-      <div class="rings" aria-hidden="true"></div>
-      <div class="brand-title" aria-hidden="true">Gray<br> Records.</div>
-    </aside>
+  <header class="topbar">
+    <div class="wordmark">
+      <span class="monogram" aria-hidden="true">GR</span>
+      Gray Records
+    </div>
 
-    <div class="workspace">
-      <!-- Welcome -->
-      <section class="page" id="welcome">
-        <h1 tabindex="-1">Welcome to Gray Records.</h1>
-        <p>Log in to your workspace or create an account to get started.</p>
+    <button id="logout-button" type="button" hidden>Log out</button>
+  </header>
 
-        <div class="actions">
-          <button class="primary" data-page="login">Log in →</button>
-          <button data-page="signup">Create account</button>
-        </div>
-      </section>
+  <main>
+    <div id="entry" class="entry">
+      <aside class="brand-panel" aria-hidden="true">
+        <div class="brand-title">Gray<br> Records.</div>
+      </aside>
 
-      <!-- Login -->
-      <section class="page" id="login" hidden>
-        <button class="text-button back" data-page="welcome">← Welcome</button>
-        <h1 tabindex="-1">Login to Gray Records.</h1>
+      <div class="entry-content">
+        <!-- Welcome page -->
 
-        <form id="login-form">
-          <label>
-            Email address
-            <input name="email" type="email" autocomplete="username" required>
-          </label>
+        <section id="welcome" class="entry-page">
+          <h1 tabindex="-1">Welcome to Gray Records.</h1>
+          <p>Log in to Gray ROR to access your files and manage Avanto systems.</p>
 
-          <div class="password-row">
-            <label>
-              Password
-              <input id="password" name="password" type="password"
-                     autocomplete="current-password" required>
-            </label>
+          <div class="actions">
+            <button class="primary" type="button" data-page="login">
+              Log in →
+            </button>
 
-            <button class="text-button" id="toggle" type="button"
-                    aria-controls="password" aria-label="Show password">
-              Show
+            <button type="button" data-page="signup">
+              Create account
             </button>
           </div>
+        </section>
 
-          <p class="message" id="login-message" role="status"></p>
-          <button class="primary" type="submit">Log in →</button>
-        </form>
+        <!-- Login page -->
 
-        <button class="text-button" data-page="signup">Create an account</button>
-      </section>
+        <section id="login" class="entry-page" hidden>
+          <button class="text-button back" type="button" data-page="welcome">
+            ← Welcome
+          </button>
 
-      <!-- Create account -->
-      <section class="page" id="signup" hidden>
-        <button class="text-button back" data-page="welcome">← Welcome</button>
-        <h1 tabindex="-1">Create your account.</h1>
-        <p>Use demo details. Your account lasts until you refresh this page.</p>
+          <h1 tabindex="-1">Login to Gray Records.</h1>
 
-        <form id="signup-form">
-          <label>
-            Your name
-            <input name="displayName" autocomplete="given-name" required>
-          </label>
+          <form id="login-form">
+            <label>
+              Email address
+              <input name="email" type="email" autocomplete="username" required>
+            </label>
 
-          <label>
-            Email address
-            <input name="email" type="email" autocomplete="email" required>
-          </label>
+            <div class="password-row">
+              <label>
+                Password
+                <input id="login-password" name="password" type="password"
+                       autocomplete="current-password" required>
+              </label>
 
-          <label>
-            Password · 8 or more characters
-            <input name="password" type="password" minlength="8"
-                   autocomplete="new-password" required>
-          </label>
+              <button id="toggle-password" type="button"
+                      aria-controls="login-password" aria-label="Show password">
+                Show
+              </button>
+            </div>
 
-          <label>
-            Confirm password
-            <input name="confirmation" type="password"
-                   autocomplete="new-password" required>
-          </label>
+            <p id="login-message" class="message" role="status"></p>
 
-          <p class="message" id="signup-message" role="status"></p>
-          <button class="primary" type="submit">Create account →</button>
-        </form>
+            <button class="primary" type="submit">Log in →</button>
+          </form>
 
-        <button class="text-button" data-page="login">Already registered? Log in</button>
-      </section>
+          <button class="text-button" type="button" data-page="signup">
+            Create an account
+          </button>
+        </section>
 
-      <!-- Signed in -->
-      <section class="page" id="account" hidden>
-        <h1 id="greeting" tabindex="-1">Welcome back.</h1>
-        <p>You’re signed in to the Gray Records demo.</p>
+        <!-- Create account page -->
 
-        <div class="actions">
-          <button data-page="welcome">Log out</button>
-        </div>
-      </section>
+        <section id="signup" class="entry-page" hidden>
+          <button class="text-button back" type="button" data-page="welcome">
+            ← Welcome
+          </button>
+
+          <h1 tabindex="-1">Create an account.</h1>
+          <p>Use demo details. Your account lasts until you refresh this page.</p>
+
+          <form id="signup-form">
+            <label>
+              Your name
+              <input name="displayName" autocomplete="given-name"
+                     maxlength="80" required>
+            </label>
+
+            <label>
+              Email address
+              <input name="email" type="email" autocomplete="email" required>
+            </label>
+
+            <label>
+              Password · 8 or more characters
+              <input name="password" type="password" minlength="8"
+                     autocomplete="new-password" required>
+            </label>
+
+            <label>
+              Confirm password
+              <input name="confirmation" type="password"
+                     autocomplete="new-password" required>
+            </label>
+
+            <p id="signup-message" class="message" role="status"></p>
+
+            <button class="primary" type="submit">Create account →</button>
+          </form>
+
+          <button class="text-button" type="button" data-page="login">
+            Already registered? Log in
+          </button>
+        </section>
+      </div>
     </div>
+
+    <!-- Gray ROR dashboard -->
+
+    <section id="dashboard" class="dashboard" hidden>
+      <header class="dashboard-heading">
+        <h1 tabindex="-1">Gray ROR</h1>
+        <p id="greeting"></p>
+      </header>
+
+      <nav class="dashboard-nav" aria-label="Workspace sections">
+        <button id="files-button" type="button"
+                aria-controls="files-panel" aria-pressed="true">
+          File Systems
+        </button>
+
+        <button id="systems-button" type="button"
+                aria-controls="systems-panel" aria-pressed="false">
+          Avanto Management
+        </button>
+      </nav>
+
+      <section id="files-panel" class="panel" aria-labelledby="files-title">
+        <h2 id="files-title">File Systems</h2>
+
+        <label class="file-picker">
+          Add files from your device
+          <input id="file-picker" type="file" multiple>
+        </label>
+
+        <p id="empty-files" class="note">Your file list is empty.</p>
+        <ul id="file-list" class="record-list"></ul>
+      </section>
+
+      <section id="systems-panel" class="panel" aria-labelledby="systems-title" hidden>
+        <h2 id="systems-title">Avanto Management</h2>
+        <p>Add a system or update its status after a check.</p>
+
+        <form id="system-form" class="system-form">
+          <label>
+            System name
+            <input name="systemName" maxlength="80"
+                   placeholder="e.g. Lusaka file server" required>
+          </label>
+
+          <button class="primary" type="submit">Add system</button>
+        </form>
+
+        <ul id="system-list" class="record-list"></ul>
+      </section>
+
+      <p class="note">Local demo · Refreshing the page clears workspace changes.</p>
+    </section>
   </main>
 
   <script>
-    const accounts = new Map();
-    const pages = document.querySelectorAll(".page");
+    /* Accounts and workspace data */
 
-    const login = document.querySelector("#login-form");
-    const signup = document.querySelector("#signup-form");
-    const loginMessage = document.querySelector("#login-message");
-    const signupMessage = document.querySelector("#signup-message");
+    const accounts = new Map([
+      ["gray@gmail.com", { name: "Gray", password: "123456" }]
+    ]);
 
-    const password = document.querySelector("#password");
-    const toggle = document.querySelector("#toggle");
+    const workspaces = new Map();
 
-    function showPassword(visible) {
-      password.type = visible ? "text" : "password";
-      toggle.textContent = visible ? "Hide" : "Show";
-      toggle.setAttribute("aria-label", `${toggle.textContent} password`);
+    const systemStatuses = [
+      "Needs confirmation",
+      "Online",
+      "Maintenance",
+      "Offline"
+    ];
+
+    let activeWorkspace = null;
+
+    const byId = id => document.getElementById(id);
+
+    const loginForm = byId("login-form");
+    const signupForm = byId("signup-form");
+    const systemForm = byId("system-form");
+
+    const passwordInput = byId("login-password");
+    const passwordToggle = byId("toggle-password");
+    const filePicker = byId("file-picker");
+
+    function createWorkspace() {
+      const names = [
+        "File Server",
+        "Microsoft 365",
+        "Network & Firewall",
+        "Backup & Recovery"
+      ];
+
+      return {
+        files: [],
+        systems: names.map(name => ({
+          name,
+          status: "Needs confirmation"
+        }))
+      };
     }
 
-    function openPage(id) {
-      for (const page of pages) {
+    /* Welcome, login, and signup navigation */
+
+    function showPassword(visible) {
+      passwordInput.type = visible ? "text" : "password";
+      passwordToggle.textContent = visible ? "Hide" : "Show";
+      passwordToggle.setAttribute(
+        "aria-label",
+        visible ? "Hide password" : "Show password"
+      );
+    }
+
+    function openEntryPage(id) {
+      byId("entry").hidden = false;
+      byId("dashboard").hidden = true;
+      byId("logout-button").hidden = true;
+
+      loginForm.reset();
+      signupForm.reset();
+      showPassword(false);
+
+      byId("login-message").textContent = "";
+      byId("signup-message").textContent = "";
+
+      for (const page of document.querySelectorAll(".entry-page")) {
         page.hidden = page.id !== id;
       }
 
-      login.reset();
-      signup.reset();
-      showPassword(false);
-
-      loginMessage.textContent = "";
-      signupMessage.textContent = "";
-
-      document.getElementById(id).querySelector("h1").focus();
+      byId(id).querySelector("h1").focus();
     }
 
     for (const button of document.querySelectorAll("[data-page]")) {
-      button.addEventListener("click", () => openPage(button.dataset.page));
+      button.addEventListener("click", () => {
+        openEntryPage(button.dataset.page);
+      });
     }
 
-    toggle.addEventListener("click", () => {
-      showPassword(password.type === "password");
+    passwordToggle.addEventListener("click", () => {
+      showPassword(passwordInput.type === "password");
     });
 
-    signup.addEventListener("submit", event => {
+    /* Create account */
+
+    signupForm.addEventListener("submit", event => {
       event.preventDefault();
 
-      const fields = signup.elements;
+      const fields = signupForm.elements;
       const name = fields.displayName.value.trim();
       const email = fields.email.value.trim().toLowerCase();
+      const message = byId("signup-message");
 
       if (!name) {
-        signupMessage.textContent = "Enter your name to continue.";
+        message.textContent = "Enter your name to continue.";
         fields.displayName.focus();
         return;
       }
 
       if (fields.password.value !== fields.confirmation.value) {
-        signupMessage.textContent = "Your passwords don’t match. Try again.";
+        message.textContent = "Your passwords don’t match.";
         fields.confirmation.focus();
         return;
       }
 
       if (accounts.has(email)) {
-        signupMessage.textContent = "This email already has a demo account.";
+        message.textContent = "This email already has an account. Log in to continue.";
         return;
       }
 
       accounts.set(email, { name, password: fields.password.value });
 
-      openPage("login");
-      login.elements.email.value = email;
-      loginMessage.textContent = "Account created. Enter your password to log in.";
-      password.focus();
+      openEntryPage("login");
+      loginForm.elements.email.value = email;
+      byId("login-message").textContent = "Account created. Enter your password to log in.";
+      passwordInput.focus();
     });
 
-    login.addEventListener("submit", event => {
+    /* Login and logout */
+
+    loginForm.addEventListener("submit", event => {
       event.preventDefault();
 
-      const email = login.elements.email.value.trim().toLowerCase();
+      const email = loginForm.elements.email.value.trim().toLowerCase();
       const account = accounts.get(email);
 
-      if (!account || account.password !== password.value) {
-        loginMessage.textContent = "The email or password is incorrect.";
+      if (!account || account.password !== passwordInput.value) {
+        byId("login-message").textContent = "The email or password is incorrect.";
+        passwordInput.focus();
         return;
       }
 
-      document.querySelector("#greeting").textContent = `Welcome back, ${account.name}.`;
-      openPage("account");
+      if (!workspaces.has(email)) {
+        workspaces.set(email, createWorkspace());
+      }
+
+      activeWorkspace = workspaces.get(email);
+
+      loginForm.reset();
+      showPassword(false);
+      systemForm.reset();
+
+      byId("entry").hidden = true;
+      byId("dashboard").hidden = false;
+      byId("logout-button").hidden = false;
+      byId("greeting").textContent = `Welcome back, ${account.name}.`;
+
+      renderFiles();
+      renderSystems();
+      selectPanel("files");
+
+      byId("dashboard").querySelector("h1").focus();
+    });
+
+    byId("logout-button").addEventListener("click", () => {
+      activeWorkspace = null;
+
+      byId("greeting").textContent = "";
+      byId("file-list").replaceChildren();
+      byId("system-list").replaceChildren();
+
+      openEntryPage("welcome");
+    });
+
+    /* Dashboard navigation */
+
+    function selectPanel(name) {
+      const showFiles = name === "files";
+
+      byId("files-panel").hidden = !showFiles;
+      byId("systems-panel").hidden = showFiles;
+
+      byId("files-button").setAttribute("aria-pressed", String(showFiles));
+      byId("systems-button").setAttribute("aria-pressed", String(!showFiles));
+    }
+
+    byId("files-button").addEventListener("click", () => selectPanel("files"));
+    byId("systems-button").addEventListener("click", () => selectPanel("systems"));
+
+    /* File Systems */
+
+    function renderFiles() {
+      const list = byId("file-list");
+      list.replaceChildren();
+
+      for (const entry of activeWorkspace.files) {
+        const row = document.createElement("li");
+        const name = document.createElement("span");
+        const download = document.createElement("a");
+
+        name.textContent = entry.file.name;
+
+        download.href = entry.url;
+        download.download = entry.file.name;
+        download.textContent = "Download";
+        download.setAttribute("aria-label", `Download ${entry.file.name}`);
+
+        row.append(name, download);
+        list.append(row);
+      }
+
+      byId("empty-files").hidden = activeWorkspace.files.length > 0;
+    }
+
+    filePicker.addEventListener("change", () => {
+      if (!activeWorkspace) return;
+
+      for (const file of filePicker.files) {
+        activeWorkspace.files.push({
+          file,
+          url: URL.createObjectURL(file)
+        });
+      }
+
+      filePicker.value = "";
+      renderFiles();
+    });
+
+    /* Avanto Management */
+
+    function renderSystems() {
+      const list = byId("system-list");
+      list.replaceChildren();
+
+      for (const system of activeWorkspace.systems) {
+        const row = document.createElement("li");
+        const name = document.createElement("strong");
+        const status = document.createElement("select");
+
+        name.textContent = system.name;
+        status.setAttribute("aria-label", `Status of ${system.name}`);
+
+        for (const value of systemStatuses) {
+          status.add(new Option(value, value));
+        }
+
+        status.value = system.status;
+
+        status.addEventListener("change", () => {
+          system.status = status.value;
+        });
+
+        row.append(name, status);
+        list.append(row);
+      }
+    }
+
+    systemForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!activeWorkspace) return;
+
+      const input = systemForm.elements.systemName;
+      const name = input.value.trim();
+
+      if (!name) {
+        input.value = "";
+        input.reportValidity();
+        return;
+      }
+
+      activeWorkspace.systems.push({
+        name,
+        status: "Needs confirmation"
+      });
+
+      systemForm.reset();
+      renderSystems();
+      input.focus();
     });
   </script>
 </body>
