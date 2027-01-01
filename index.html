@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login to Gray Records</title>
+  <title>Gray Records</title>
 
   <style>
     :root {
-      --ink: #243544;
-      --muted: #566775;
-      --blue: #486b86;
-      --border: #c4cdd4;
+      --ink: #253644;
+      --muted: #526574;
+      --blue: #466983;
+      --line: #c7d1d8;
     }
 
     * {
@@ -23,97 +23,144 @@
       display: grid;
       place-items: center;
       padding: 20px;
-      background: radial-gradient(ellipse at top left, #edf2f5, #c5cfd7);
+      background: radial-gradient(ellipse at top left, #eff3f6, #c1cdd6);
       color: var(--ink);
-      font: 1rem -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    .window {
-      width: min(100%, 420px);
+    main {
+      width: min(100%, 440px);
       overflow: hidden;
-      background: #f9fafb;
-      border: 1px solid #fff;
-      border-radius: 18px;
-      box-shadow: 0 24px 60px -24px #35465980;
+      border: 1px solid white;
+      border-radius: 20px;
+      background: #f8fafb;
+      box-shadow: 0 24px 65px -25px #35465980;
     }
 
     .titlebar {
       display: flex;
       align-items: center;
       gap: 7px;
-      padding: 12px 16px;
-      background: #e5e9ec;
-      border-bottom: 1px solid var(--border);
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #e5eaee;
     }
 
     .dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #aebbc5;
+      background: #afbdc7;
     }
 
     .titlebar code {
       margin-left: auto;
       color: var(--muted);
-      font-size: 0.78rem;
     }
 
-    .panel {
-      padding: clamp(25px, 6vw, 40px);
+    section {
+      padding: clamp(24px, 6vw, 40px);
+      animation: arrive 320ms ease-out;
+    }
+
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      section {
+        animation: none;
+      }
     }
 
     .mark {
       display: grid;
       place-items: center;
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      background-color: var(--blue);
-      background-image: radial-gradient(#ffffff30 1px, transparent 1px);
-      background-size: 6px 6px;
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
       color: white;
-      font: 600 1.35rem monospace;
+      background-color: var(--blue);
+      background-image: radial-gradient(#ffffff38 1px, transparent 1px);
+      background-size: 6px 6px;
+      font: 600 23px monospace;
     }
 
     h1 {
-      margin: 20px 0 28px;
-      font-size: 2rem;
+      margin: 18px 0;
+      font-size: clamp(30px, 7vw, 38px);
       line-height: 1.1;
       letter-spacing: -0.05em;
     }
 
-    h1 span {
-      color: var(--blue);
+    p {
+      color: var(--muted);
     }
 
     form,
-    .field {
+    .actions {
       display: grid;
-      gap: 8px;
-    }
-
-    form {
-      gap: 20px;
+      gap: 16px;
+      margin-top: 24px;
     }
 
     label {
-      font-size: 0.9rem;
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
       font-weight: 600;
     }
 
     input,
     button {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 12px 14px;
       font: inherit;
     }
 
     input {
       width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
       background: white;
       color: var(--ink);
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    button {
+      cursor: pointer;
+      background: transparent;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .primary {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: white;
+    }
+
+    .primary:hover {
+      background: #365670;
+    }
+
+    .back,
+    .switch {
+      padding: 6px 0;
+      border: 0;
+      font-size: 14px;
+    }
+
+    .switch {
+      margin-top: 12px;
     }
 
     .password-box {
@@ -121,129 +168,218 @@
     }
 
     .password-box input {
-      padding-right: 68px;
-    }
-
-    button {
-      cursor: pointer;
+      padding-right: 66px;
     }
 
     .toggle {
       position: absolute;
-      right: 4px;
       top: 4px;
+      right: 4px;
       bottom: 4px;
       padding: 0 10px;
       border: 0;
-      border-radius: 5px;
-      background: transparent;
-      color: var(--blue);
-      font-size: 0.85rem;
-    }
-
-    .login {
-      padding: 13px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--blue);
-      color: white;
-      font-weight: 600;
-    }
-
-    .login:hover {
-      background: #375771;
+      font-size: 13px;
     }
 
     :focus-visible {
       outline: 3px solid #7198b6;
-      outline-offset: 2px;
+      outline-offset: 3px;
     }
 
-    .status {
+    .message {
       margin: 0;
-      color: var(--muted);
-      font-size: 0.85rem;
-      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .message:empty {
+      display: none;
     }
   </style>
 </head>
 
 <body>
-  <main class="window">
-    <div class="titlebar" aria-hidden="true">
+  <main>
+    <header class="titlebar" aria-hidden="true">
       <span class="dot"></span>
       <span class="dot"></span>
       <span class="dot"></span>
       <code>gray.records</code>
-    </div>
+    </header>
 
-    <section class="panel">
+    <!-- Welcome page -->
+    <section id="welcome">
       <div class="mark" aria-hidden="true">GR</div>
-      <h1>Login to <span>Gray Records</span></h1>
+
+      <h1 tabindex="-1">Welcome to<br>Gray Records</h1>
+      <p>Create a demo account to get started, or log in with one you created in this tab.</p>
+
+      <div class="actions">
+        <button class="primary" data-page="login">Log in</button>
+        <button data-page="signup">Create account</button>
+      </div>
+    </section>
+
+    <!-- Login page -->
+    <section id="login" hidden>
+      <button class="back" data-page="welcome">← Welcome</button>
+      <h1 tabindex="-1">Login to Gray Records</h1>
 
       <form id="login-form">
-        <div class="field">
-          <label for="email">Email address</label>
-          <input
-            id="email"
-            type="email"
-            autocomplete="username"
-            placeholder="you@example.com"
-            required
-          >
-        </div>
+        <label>
+          Email address
+          <input name="email" type="email" autocomplete="username" required>
+        </label>
 
         <div class="field">
-          <label for="password">Password</label>
+          <label for="login-password">Password</label>
 
           <div class="password-box">
-            <input
-              id="password"
-              type="password"
-              autocomplete="off"
-              placeholder="Enter a demo password"
-              required
-            >
-
-            <button
-              id="toggle"
-              class="toggle"
-              type="button"
-              aria-controls="password"
-              aria-label="Show password"
-            >
-              Show
-            </button>
+            <input id="login-password" name="password" type="password"
+                   autocomplete="current-password" required>
+            <button class="toggle" type="button" aria-controls="login-password"
+                    aria-label="Show password">Show</button>
           </div>
         </div>
 
-        <button class="login" type="submit">Log in</button>
-        <p id="status" class="status" role="status">Local preview · Use demo details.</p>
+        <p class="message" id="login-message" role="status"></p>
+        <button class="primary">Log in</button>
       </form>
+
+      <button class="switch" data-page="signup">Create an account →</button>
+    </section>
+
+    <!-- Create account page -->
+    <section id="signup" hidden>
+      <button class="back" data-page="welcome">← Welcome</button>
+      <h1 tabindex="-1">Create your account</h1>
+      <p>Use demo details. Refreshing the page clears your account.</p>
+
+      <form id="signup-form">
+        <label>
+          Name
+          <input name="displayName" autocomplete="given-name" required>
+        </label>
+
+        <label>
+          Email address
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+
+        <label>
+          Password (8 or more characters)
+          <input name="password" type="password" minlength="8"
+                 autocomplete="new-password" required>
+        </label>
+
+        <label>
+          Confirm password
+          <input name="confirmPassword" type="password"
+                 autocomplete="new-password" required>
+        </label>
+
+        <p class="message" id="signup-message" role="status"></p>
+        <button class="primary">Create account</button>
+      </form>
+
+      <button class="switch" data-page="login">Already registered? Log in →</button>
+    </section>
+
+    <!-- Signed-in page -->
+    <section id="account" hidden>
+      <div class="mark" aria-hidden="true">GR</div>
+
+      <h1 id="greeting" tabindex="-1">Welcome back</h1>
+      <p>You’re signed in to the Gray Records demo.</p>
+
+      <div class="actions">
+        <button data-page="welcome">Log out</button>
+      </div>
     </section>
   </main>
 
   <script>
-    const form = document.querySelector("#login-form");
-    const password = document.querySelector("#password");
-    const toggle = document.querySelector("#toggle");
-    const status = document.querySelector("#status");
+    const accounts = new Map();
+    const login = document.querySelector("#login-form");
+    const signup = document.querySelector("#signup-form");
+    const loginMessage = document.querySelector("#login-message");
+    const signupMessage = document.querySelector("#signup-message");
+    const toggle = document.querySelector(".toggle");
+    const password = document.querySelector("#login-password");
 
-    function showPassword(visible) {
+    function setPasswordVisible(visible) {
       password.type = visible ? "text" : "password";
       toggle.textContent = visible ? "Hide" : "Show";
       toggle.setAttribute("aria-label", `${toggle.textContent} password`);
     }
 
+    function openPage(id) {
+      login.reset();
+      signup.reset();
+      setPasswordVisible(false);
+
+      loginMessage.textContent = "";
+      signupMessage.textContent = "";
+
+      for (const section of document.querySelectorAll("main > section")) {
+        section.hidden = section.id !== id;
+      }
+
+      document.getElementById(id).querySelector("h1").focus();
+    }
+
+    for (const button of document.querySelectorAll("[data-page]")) {
+      button.addEventListener("click", () => openPage(button.dataset.page));
+    }
+
     toggle.addEventListener("click", () => {
-      showPassword(password.type === "password");
+      setPasswordVisible(password.type === "password");
     });
 
-    form.addEventListener("submit", (event) => {
+    signup.addEventListener("submit", event => {
       event.preventDefault();
-      form.reset();
-      showPassword(false);
-      status.textContent = "Demo complete. Live login requires an authentication service.";
+
+      const fields = signup.elements;
+      const name = fields.displayName.value.trim();
+      const email = fields.email.value.trim().toLowerCase();
+
+      if (!name) {
+        signupMessage.textContent = "Enter your name to continue.";
+        fields.displayName.focus();
+        return;
+      }
+
+      if (fields.password.value !== fields.confirmPassword.value) {
+        signupMessage.textContent = "Your passwords don’t match.";
+        fields.confirmPassword.focus();
+        return;
+      }
+
+      if (accounts.has(email)) {
+        signupMessage.textContent = "This email already has a demo account.";
+        return;
+      }
+
+      accounts.set(email, { name, password: fields.password.value });
+
+      openPage("login");
+      login.elements.email.value = email;
+      loginMessage.textContent = "Account created. Enter your password to log in.";
+      password.focus();
+    });
+
+    login.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const email = login.elements.email.value.trim().toLowerCase();
+      const account = accounts.get(email);
+
+      if (!account || account.password !== password.value) {
+        loginMessage.textContent = "The email or password is incorrect.";
+        return;
+      }
+
+      document.querySelector("#greeting").textContent = `Welcome back, ${account.name}`;
+      openPage("account");
     });
   </script>
 </body>
